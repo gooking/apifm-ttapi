@@ -1,102 +1,426 @@
-# 功能介绍
+<div align="center">
 
-字节小程序接口工具包，无需服务器，无需开发后台，开箱即用，轻松开发小程序
+# apifm-ttapi
 
-交流 QQ 群: 
+### api工厂 · 抖音 / 字节小程序 SDK
 
-- 群1: 629639122 （已满）
+**开放的 SaaS 开发平台 —— 你只管写前端，后台、接口、服务器，全部开箱即用。**
 
-- 群2: 534721253
+[![npm version](https://img.shields.io/npm/v/apifm-ttapi?style=for-the-badge&logo=npm&color=CB3837)](https://www.npmjs.com/package/apifm-ttapi)
+[![npm downloads](https://img.shields.io/npm/dm/apifm-ttapi?style=for-the-badge&logo=npm&color=blue)](https://www.npmjs.com/package/apifm-ttapi)
+[![license](https://img.shields.io/badge/license-MIT-green?style=for-the-badge)](LICENSE)
+[![platform](https://img.shields.io/badge/平台-抖音小程序-000000?style=for-the-badge&logo=tiktok)](https://www.it120.cc/)
 
-欢迎大家进群交流，文档持续更新中...
+[🌐 官网](https://www.it120.cc/) ·
+[📖 SDK 文档](https://www.it120.cc/) ·
+[🧪 在线调试](https://api.it120.cc/doc.html) ·
+[🧩 开源项目大全](https://www.it120.cc/help/uq920k.html) ·
+[💬 加入交流群](#-交流与支持)
 
-# 其他镜像
+</div>
 
-- [Github](https://github.com/gooking/apifm-wxapi)
-- [码云](https://gitee.com/javazj/apifm-wxapi)
+---
 
-# 平台支持
+## 🚀 官网入口
 
-* [微信小程序开发](https://github.com/gooking/apifm-wxapi)
-* [web/h5 网站开发](https://github.com/gooking/apifm-webapi)
-* [Flutter 开发](https://github.com/gooking/apifm-flutter)
+> ### 👉 完整教程、后台管理、在线调试、AI 一键开发，请访问官网：**[https://www.it120.cc/](https://www.it120.cc/)**
+>
+> 登录后台即可获得专属域名（subDomain）与商户 ID，免费会员可直接体验。
 
-# 使用方法
+---
 
-## 安装
+## ✨ 项目简介
 
-```
-npm install apifm-wxapi
-```
+**api工厂** 提供现成的 SaaS 管理后台，并开放**全部前后台接口与 SDK**。你专注写前端，小程序、App、H5、网站一套数据全搞定：
 
-*如果你的项目还不支持 npm (检查根目录下有没有 package.json 文件)，请先初始化：*
+- 🧱 **无需写接口**：商品、订单、用户、内容、支付、营销等常用业务模块已就绪
+- 🖥️ **无需买服务器**：后端由 api工厂 驱动，克隆代码即可运行
+- 🔓 **接口全开放**：不用我们的后台，也能自建后台，或把管理功能集成进 ERP 等现有系统
+- 🤖 **AI 友好**：配置 MCP 后，AI 自动检索 SDK 方法并生成调用代码
+- ⚡ **实时生效**：后台修改商品、Banner、内容，应用端立即同步，发布无需改代码
 
-```
+**`apifm-ttapi`** 是 api工厂 面向 **抖音 / 字节小程序** 的官方 SDK。
+
+## 🌍 全平台 SDK
+
+| 平台 | npm / 依赖 | 仓库 |
+| :--- | :--- | :--- |
+| 微信小程序 | `apifm-wxapi` | [GitHub](https://github.com/gooking/apifm-wxapi) · [码云](https://gitee.com/javazj/apifm-wxapi) |
+| **抖音小程序（本项目）** | `apifm-ttapi` | [GitHub](https://github.com/gooking/apifm-ttapi) |
+| Vue / H5 / Web | `apifm-webapi` | [GitHub](https://github.com/gooking/apifm-webapi) |
+| uni-app | `apifm-uniapp` | 见[官网](https://www.it120.cc/) |
+| Flutter | `apifm`（pub） | [GitHub](https://github.com/gooking/apifm-flutter) |
+| 纯 HTML | `apifm.min.js` | 无需 npm、无需打包 |
+
+> 同时覆盖：微信小程序 / 支付宝小程序 / 抖音小程序 / QQ 小程序 / H5·Web / uni-app / Flutter / Android·iOS / 鸿蒙 HarmonyOS
+
+---
+
+## ⚡ 快速开始
+
+### 第 0 步：获取专属域名和商户 ID
+
+下面所有示例中的 `你的subDomain` 和 `你的商户ID`，都在后台查看：
+
+1. 登录 [管理后台](https://www.it120.cc/)
+2. 左侧菜单点击 **工厂设置 → 商户信息**
+3. 复制 **专属域名** 与 **商户ID**
+
+> 💡 专属域名默认为 32 位，可以自行修改成更短、好记的域名；修改后代码里也要同步替换。
+
+### 第 1 步：确认环境
+
+抖音小程序 npm 能力要求：**基础库不低于 2.12.0**，**开发者工具 3.1.1 及以上**。
+
+### 第 2 步：增加 npm 支持
+
+项目根目录需存在 `package.json`，没有的话先执行：
+
+```bash
 npm init
 ```
 
-## 构建 npm 模块
+### 第 3 步：安装并构建 npm
 
-小程序安装的 npm 模块，还不能直接使用，你需要在开发工具： “工具” --> “构建 npm” ，提示构建成功后，才能使用！
+```bash
+npm install apifm-ttapi
+```
 
-## 小程序调用
+安装后在抖音开发者工具中执行 **构建 npm**，提示成功后才能使用。
 
-1. js文件头部引入插件：
+### 第 4 步：初始化并调用
 
-    ```
-    const WXAPI = require('apifm-wxapi')
-    WXAPI.init('gooking')
-    ```
+`init()` 与 `setMerchantId()` 在 `app.js` 中全局执行一次即可，之后任意页面都能调用 SDK 方法读写后台数据：
 
-2. js文件直接调用方法：
+```javascript
+// app.js
+const WXAPI = require('apifm-ttapi')
+WXAPI.init('你的subDomain')
+WXAPI.setMerchantId(你的商户ID)
 
-    ```
-    WXAPI.banners().then(res => {
-      if (res.code == 0) {
-        this.setData({
-          banners: res.data
-        })
-      }
-    })
-    ```
+// 任意页面
+const res = await WXAPI.banners()
+if (res.code == 0) {
+  this.setData({ banners: res.data })
+}
+```
 
-*上述例子完成了读取后台的 banner 轮播图片的数据，后台发布轮播图，小程序端直接这样简单调用即可~*
+上面的例子读取了后台发布的 Banner 轮播图，后台发布，小程序端这样简单调用即可。
 
-# 返回值说明
+### 返回值说明
 
-WXAPI 方法返回数据主要包含 3 个内容： 
+所有方法返回 `Promise`，数据结构统一为 `{ code, msg, data }`：
 
-1. code 错误码，0 代表操作重构，其他数字均表示错误，具体错误描述请查看 msg；
-2. msg 如果上面的code不为0，那么 msg 将会返回具体的错误说明描述
-3. data 字段保存了 code 为0 时候的数据，一起你需要的数据，都保存在 data 中返回给你
+| 字段 | 说明 |
+| :--- | :--- |
+| `code` | 错误码，`0` 表示成功，其他数字均表示错误 |
+| `msg` | `code` 不为 0 时，返回具体的错误说明 |
+| `data` | `code` 为 0 时返回的业务数据 |
 
-# 相关资源
+---
 
-[「5分钟使用教程」](https://www.yuque.com/apifm/doc/mdldsd)
-[「Demo程序下载」](https://github.com/gooking/apifm-wxapi-demo)
-[「功能说明文档」](instructions.md)
-[「api接口文档」](https://api.it120.cc/doc.html)
+## 🧭 其他平台使用方法
 
-# TA们在用
+<details>
+<summary><b>微信小程序 · apifm-wxapi</b></summary>
 
-| 天使童装| 舔果果小铺 | 面馆风格小程序 | AI名片 |
-| :------:| :------: | :------: | :------: |
-| <img src="https://cdn.it120.cc/apifactory/2019/06/28/a8304003-3218-4a47-95cf-84d82ebdc07b.jpg" width="200px"> | <img src="https://cdn.it120.cc/apifactory/2018/04/01/b7b8f5a0fcfc72454ade8510ab929717.jpg" width="200px"> | <img src="https://cdn.it120.cc/apifactory/2019/03/29/9e30cfe31eabcd218eb9c434f17e9295.jpg" width="200px"> | <img src="https://cdn.it120.cc/apifactory/2018/12/18/c2324da4eea91602f385db5b523b13ca.jpg" width="200px"> | 
-| [开源地址](https://github.com/EastWorld/wechat-app-mall) | [开源地址](hhttps://github.com/walcer/TianguoguoXiaopu) | [开源地址](https://gitee.com/javazj/noodle_shop_procedures) | [开源地址](https://github.com/gooking/visitingCard) |
+```bash
+npm init               # 无 package.json 时执行
+npm install apifm-wxapi
+```
 
-&nbsp;
+在微信开发者工具点击「工具 → 构建 npm」，然后：
 
-| fire-shop-lite| 培训机构 | 面馆风格小程序 | AI名片 |
-| :------:| :------: | :------: | :------: |
-| <img src="https://camo.githubusercontent.com/d7c5eecd41942b4906399345bcdbb0d0dd336931/68747470733a2f2f626f782e6b616e636c6f75642e636e2f33303034323134376638393839316533336230316264646664323032393639305f323538783235382e6a7067" width="200px"> | <img src="https://github.com/fukcup/lofter/raw/master/img/wecode.jpg" width="200px"> | <img src="https://cdn.it120.cc/apifactory/2019/03/29/9e30cfe31eabcd218eb9c434f17e9295.jpg" width="200px"> | <img src="https://cdn.it120.cc/apifactory/2018/12/18/c2324da4eea91602f385db5b523b13ca.jpg" width="200px"> | 
-| [开源地址](https://github.com/thundersword/fire-shop-lite) | [开源地址](https://github.com/fukcup/lofter) | [开源地址](https://gitee.com/javazj/noodle_shop_procedures) | [开源地址](https://github.com/gooking/visitingCard) |
+```javascript
+// app.js
+const WXAPI = require('apifm-wxapi')
+WXAPI.init('你的subDomain')
+WXAPI.setMerchantId(你的商户ID)
 
-# 联系作者
+// 任意页面
+const res = await WXAPI.banners()
+if (res.code == 0) {
+  this.setData({ banners: res.data })
+}
+```
 
-| ➕微信 | ➕支付宝 | ➕QQ |
-| :------: | :------: | :------: |
-| <img src="https://cdn.it120.cc/apifactory/2019/07/03/a86f7e46-1dbc-42fe-9495-65403659671e.jpeg" width="200px"> | <img src="https://cdn.it120.cc/apifactory/2019/07/03/fda59aeb-4943-4379-93bb-92856740bd6a.jpeg" width="200px"> | <img src="https://cdn.it120.cc/apifactory/2019/07/07/d420e29b-872e-4147-b57d-0aa988cd4853.png" width="200px"> |
+开源参考：[wechat-app-mall](https://github.com/EastWorld/wechat-app-mall) · [码云镜像](https://gitee.com/javazj/wechat-app-mall)
 
-# 授权协议
+</details>
 
-[MIT License](LICENSE)
+<details>
+<summary><b>Vue / H5 · apifm-webapi</b></summary>
+
+```bash
+npm install apifm-webapi
+```
+
+```javascript
+// main.js
+import WEBAPI from 'apifm-webapi'
+WEBAPI.init('你的subDomain')
+WEBAPI.setMerchantId(你的商户ID)
+Vue.prototype.$wxapi = WEBAPI
+
+// 方式一：组件内直接调用
+const res = await this.$wxapi.banners()
+if (res.code == 0) {
+  this.banners = res.data
+}
+
+// 方式二：按需引入（已全局初始化，无需再次 init）
+const WXAPI = require('apifm-webapi')
+const res2 = await WXAPI.banners()
+```
+
+开源参考：[vueMinishop](https://github.com/gooking/vueMinishop) · [码云镜像](https://gitee.com/javazj/vueMinishop)
+
+</details>
+
+<details>
+<summary><b>uni-app · apifm-uniapp</b></summary>
+
+```bash
+npm install apifm-uniapp
+```
+
+```javascript
+// main.js
+import WXAPI from 'apifm-uniapp'
+WXAPI.init('你的subDomain')
+WXAPI.setMerchantId(你的商户ID)
+Vue.prototype.$wxapi = WXAPI
+
+// 方式一：无需引入
+const res = await this.$wxapi.banners()
+if (res.code == 0) {
+  this.banners = res.data
+}
+
+// 方式二：按需引入（已全局初始化，无需再次 init）
+const WXAPI2 = require('apifm-uniapp')
+const res2 = await WXAPI2.banners()
+```
+
+</details>
+
+<details>
+<summary><b>Flutter · apifm</b></summary>
+
+```yaml
+# pubspec.yaml
+dependencies:
+  apifm: ^0.0.5
+```
+
+```bash
+flutter pub get
+```
+
+```dart
+import 'package:apifm/apifm.dart' as WXAPI;
+
+WXAPI.init('你的subDomain');
+WXAPI.setMerchantId(你的商户ID);
+final res = await WXAPI.banners();
+```
+
+示例项目：[apifm-flutter-demo](https://github.com/gooking/apifm-flutter-demo)
+
+</details>
+
+<details>
+<summary><b>纯 HTML · apifm.min.js</b></summary>
+
+无需 npm、无需打包，每个页面只引入一次：
+
+```html
+<script src="https://www.apifm.com/apifm.min.js"></script>
+<script>
+  APIFM.init('你的subDomain')
+  APIFM.setMerchantId(你的商户ID)
+
+  // 写法一：then
+  APIFM.banners().then(res => {
+    if (res.code == 0) console.log(res.data)
+    else console.error(res.msg)
+  })
+
+  // 写法二：async / await
+  // const res = await APIFM.banners()
+</script>
+```
+
+常见问题：`APIFM is not defined` 说明 script 路径不对，或代码写在了引入之前；不要用 `file://` 直接打开页面，建议使用本地服务器；跨域报错请在后台确认域名访问设置。
+
+</details>
+
+---
+
+## 🤖 AI 一键开发（MCP）
+
+在 AI 开发工具里添加一段 MCP 配置，AI 会自动检索合适的 SDK 方法并完成调用，你只需要说出需求，例如「开发一个 3 级商品分类页面」。
+
+支持 Cursor、Claude、Trae、Qoder、Windsurf、Codex、Kiro、Copilot。
+
+```json
+{
+  "mcpServers": {
+    "api工厂": {
+      "type": "http",
+      "url": "https://common.apifm.com/你的subDomain/mcp/endpoint",
+      "autoRecall": true
+    }
+  }
+}
+```
+
+## 🏆 为什么选择 api工厂
+
+| 维度 | 传统 SaaS 产品 | api工厂 |
+| :--- | :--- | :--- |
+| 产品形态 | 完整封装的系统，只能在既定功能内操作 | 灵活的开发平台，可二次开发与深度定制 |
+| 自由度 | 受限于固定界面与功能模块 | 通过 SDK 快速集成功能，界面与交互完全自己定义 |
+| 目标用户 | 普通用户、企业管理者 | 开发者与技术团队 |
+| 接口开放度 | 通常仅开放有限接口 | 开放全部前台、后台接口 |
+
+---
+
+## 🧩 开源项目大全
+
+以下项目后端全部由 [api工厂](https://www.it120.cc/) 驱动，**无需自建服务器，克隆代码即可运行**。完整清单见：[api工厂开源项目大全](https://www.it120.cc/help/uq920k.html)。
+
+### 快速选型
+
+| 你的需求 | 推荐项目 |
+| :--- | :--- |
+| 照片浏览 / 交易（AI 人脸识别找照片） | 光影集市 |
+| 盲盒交友社交小程序 | 盲盒交友（uni-app） |
+| 生成 SEO 友好的纯静态官网 | 静筑 Apistatic（CLI 工具） |
+| 微信小程序商城 | wechat-app-mall、天使童装、fire-shop-lite |
+| 餐饮扫码点餐 | bee、面馆风格点餐 |
+| 跨端商城（一套代码多端发布） | 天使童装 uni-app 版、简约商城 |
+| Flutter 原生 App | apifm-flutter-demo、仿瑞幸咖啡、FireShop |
+| H5 商城 | vueMinishop、v-shop |
+| 企业官网 / 个人展示 | qiyeweizan、WX、moments |
+| 行业场景（健身 / 棋牌室 / 酒店 / 烘焙 / 回收 / 饭卡） | 见下方行业场景 |
+
+### 🔥 一、最新重点项目
+
+| 项目 | 简介 | 链接 |
+| :--- | :--- | :--- |
+| **光影集市**<br>照片浏览与交易小程序 | 摄影师上传作品，用户通过浏览或 **AI 人脸识别**精准找到相关照片，加入购物车后用账户余额支付，购买后可下载原图到相册 | [GitHub](https://github.com/gooking/photo-trading) · [码云](https://gitee.com/javazj/photo-trading) · [GitCode](https://gitcode.com/gooking2/photo-trading) |
+| **盲盒交友**（uni-app）<br>盲盒玩法 + 匿名社交 | 用户把自己的信息投放到「盲盒」，其他用户消耗解锁次数后随机解锁，产生双向匿名交友体验 | [GitHub](https://github.com/gooking/blindBoxDating) · [码云](https://gitee.com/javazj/blindBoxDating) · [GitCode](https://gitcode.com/gooking2/blindBoxDating) |
+| **静筑 Apistatic**<br>一键生成纯静态站点的 CLI | 对接 api工厂开放 API，一键生成整套纯静态 HTML 站点，可部署至 GitHub Pages、OSS、CDN，天然 SEO 友好。支持全量/增量构建、自定义 Nunjucks 主题模板、文章图片自动本地化 | [GitHub](https://github.com/gooking/apistatic) · [码云](https://gitee.com/javazj/apistatic) · [GitCode](https://gitcode.com/gooking2/apistatic) |
+
+### 💬 二、微信小程序
+
+**商城类**
+
+| 项目 | 链接 |
+| :--- | :--- |
+| wechat-app-mall（微信商城小程序） | [GitHub](https://github.com/EastWorld/wechat-app-mall) · [码云](https://gitee.com/javazj/wechat-app-mall) · [GitCode](https://gitcode.com/gooking2/wechat-app-mall) |
+| TianguoguoXiaopu（天使童装商城） | [原版](https://github.com/walcer/TianguoguoXiaopu) · [升级改进版](https://github.com/gooking/TianguoguoXiaopu) |
+| fire-shop-lite（轻量商城） | [GitHub](https://github.com/thundersword/fire-shop-lite) |
+| orange-housekeeper-applet（橙子管家） | [码云](https://gitee.com/lanyanys/orange-housekeeper-applet) |
+
+**餐饮点餐类**
+
+| 项目 | 链接 |
+| :--- | :--- |
+| bee（扫码点餐） | [GitHub](https://github.com/woniudiancang/bee) · [码云](https://gitee.com/woniudiancang/bee) · [GitCode](https://gitcode.com/gooking2/bee) |
+| 面馆风格点餐小程序 | [码云](https://gitee.com/javazj/noodle_shop_procedures) |
+| 点餐 Demo 演示（wechat-app-order） | [GitHub](https://github.com/EastWorld/wechat-app-order) |
+
+**名片分享**
+
+| 项目 | 链接 |
+| :--- | :--- |
+| visitingCard（名片分享小程序） | [GitHub](https://github.com/gooking/visitingCard) · [码云](https://gitee.com/javazj/visitingCard) · [GitCode](https://gitcode.com/gooking2/visitingCard) |
+
+**企业 / 个人展示**
+
+| 项目 | 链接 |
+| :--- | :--- |
+| WX | [GitHub](https://github.com/wangwenzhiwwz/WX) |
+| qiyeweizan（企业微站） | [GitHub](https://github.com/gooking/qiyeweizan) · [码云](https://gitee.com/javazj/qiyeweizan) |
+| moments | [GitHub](https://github.com/gooking/moments) · [码云](https://gitee.com/javazj/moments) |
+
+**行业场景**
+
+| 项目 | 链接 |
+| :--- | :--- |
+| 健身房小程序（Fitness_wxApp） | [GitHub](https://github.com/Mocha-L/Fitness_wxApp) |
+| 无人棋牌室 | [GitHub](https://github.com/gooking/wurenqipai) · [码云](https://gitee.com/javazj/wurenqipai) |
+| 酒店客房服务小程序 | [GitHub](https://github.com/gooking/hotelRoomService) · [码云](https://gitee.com/javazj/hotelRoomService) |
+| 面包店风格小程序 | [GitHub](https://github.com/gooking/bread) · [码云](https://gitee.com/javazj/bread) |
+
+### 📱 三、uni-app 跨端项目
+
+| 项目 | 链接 |
+| :--- | :--- |
+| 天使童装 uni-app 版（uni-app-mall） | [GitHub](https://github.com/gooking/uni-app-mall) · [码云](https://gitee.com/javazj/uni-app-mall) |
+| 简约商城（uni-app--mini-mall） | [GitHub](https://github.com/gooking/uni-app--mini-mall) · [码云](https://gitee.com/javazj/uni-app--mini-mall) |
+| 仿海底捞订座排队（dingzuopaidui） | [GitHub](https://github.com/gooking/dingzuopaidui) · [码云](https://gitee.com/javazj/dingzuopaidui) |
+| 旧物回收 / 废品回收（recycle） | [GitHub](https://github.com/gooking/recycle) · [码云](https://gitee.com/javazj/recycle) |
+| 会员卡（饭卡）储值消费系统（mealcard） | [GitHub](https://github.com/gooking/mealcard) · [码云](https://gitee.com/javazj/mealcard) · [GitCode](https://gitcode.com/gooking2/mealcard) |
+
+> 盲盒交友也是 uni-app 项目，见「最新重点项目」。
+
+### 🌐 四、H5 项目
+
+| 项目 | 链接 |
+| :--- | :--- |
+| vueMinishop（Vue H5 商城） | [GitHub](https://github.com/gooking/vueMinishop) · [码云](https://gitee.com/javazj/vueMinishop) |
+| v-shop（Vue 商城） | [GitHub](https://github.com/JoeshuTT/v-shop) · [码云](https://gitee.com/joeshu/v-shop) |
+
+### 🦋 五、Flutter App 项目
+
+| 项目 | 链接 |
+| :--- | :--- |
+| apifm-flutter-demo（api工厂 Flutter 示例） | [GitHub](https://github.com/gooking/apifm-flutter-demo) |
+| 仿瑞幸咖啡 App（flutter_luckin_coffee） | [GitHub](https://github.com/meetqy/flutter_luckin_coffee) · [码云](https://gitee.com/meetqy/flutter_luckin_coffee) |
+| FireShop（Flutter 商城） | [GitHub](https://github.com/z251257144/FireShop) |
+
+### 🎵 六、其他平台小程序
+
+| 项目 | 链接 |
+| :--- | :--- |
+| 头条 / 抖音小程序商城（tt-app-mall） | [GitHub](https://github.com/EastWorld/tt-app-mall) |
+| 小红书小程序·企业微站（xhs-qiyeweizan） | [GitHub](https://github.com/gooking/xhs-qiyeweizan) · [码云](https://gitee.com/javazj/xhs-qiyeweizan) |
+
+> 📢 如果你也有接口使用 api工厂 的优秀开源前端项目，欢迎告诉我们，收录进清单。
+
+---
+
+## 💬 交流与支持
+
+<div align="center">
+
+| 💼 企业微信交流群 | ➕ 添加微信好友 |
+| :---: | :---: |
+| <img src="https://cdn.nlark.com/yuque/0/2021/png/572726/1638925657534-e0374638-ae10-42cd-b35c-4dba633728b1.png" width="220px" alt="企业微信交流群"> | <img src="https://cdn.nlark.com/yuque/0/2026/png/572726/1768359743269-63d05d92-d809-4b18-8465-6fa0dbc438f4.png" width="220px" alt="添加微信好友"> |
+| 扫码加入企业微信群，与开发者一起交流 | 扫码添加好友，获取技术支持 |
+
+</div>
+
+## 📚 相关资源
+
+- 🌐 [api工厂官网](https://www.it120.cc/)
+- 🧪 [api 接口文档 / 在线调试](https://api.it120.cc/doc.html)
+- 📖 [5 分钟使用教程](https://www.yuque.com/apifm/doc/mdldsd)
+- 📦 [Demo 程序下载](https://github.com/gooking/apifm-wxapi-demo)
+- 📝 [功能说明文档](instructions.md)
+- 🪞 镜像仓库：[GitHub](https://github.com/gooking/apifm-ttapi)
+
+## 📄 授权协议
+
+[MIT License](LICENSE) © gooking
+
+<div align="center">
+
+**如果这个项目对你有帮助，欢迎 ⭐ Star 支持！**
+
+### 👉 [立即访问官网 https://www.it120.cc/](https://www.it120.cc/) 👈
+
+</div>
